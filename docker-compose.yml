@@ -1,0 +1,60 @@
+# Twin Water Monorepo Docker Compose Orchestration
+# Runs MongoDB, FastAPI Backend, and Frontend in local containerized environment
+
+version: '3.8'
+
+services:
+  # 1. MongoDB Database Container
+  mongodb:
+    image: mongo:6.0
+    container_name: twinwater_mongodb
+    restart: always
+    ports:
+      - "${MONGODB_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGODB_DB_NAME:-twin_water_db}
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. FastAPI Backend Container
+  # TODO: Uncomment build step when backend/Dockerfile is implemented by DEVOPS-01 & BE-01
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: twinwater_backend
+    restart: always
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB_NAME=${MONGODB_DB_NAME:-twin_water_db}
+      - ENABLE_MOCK_ENDPOINTS=true
+      - ENVIRONMENT=development
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  # 3. Frontend Web Application Container
+  # TODO: Uncomment build step when frontend/Dockerfile is initialized by FE-01
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: twinwater_frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
+    name: twinwater_mongodb_data

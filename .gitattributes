@@ -1,0 +1,22 @@
+# Set default behavior to automatic text normalization
+* text=auto
+
+# Explicitly declare text files
+*.py text diff=python
+*.js text
+*.ts text
+*.html text
+*.css text
+*.json text
+*.md text
+*.yml text
+*.yaml text
+*.sh text eol=lf
+
+# Declare binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary

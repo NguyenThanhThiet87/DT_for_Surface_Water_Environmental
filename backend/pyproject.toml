@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twin-water-backend"
+version = "0.1.0"
+description = "FastAPI Backend for Twin Water Environmental Monitoring System MVP"
+authors = [{ name = "Twin Water Dev Team" }]
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
