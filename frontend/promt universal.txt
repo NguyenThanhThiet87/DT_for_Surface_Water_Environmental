@@ -1,0 +1,1189 @@
+# UNIVERSAL DEVELOPMENT PROMPT — TWIN WATER MVP
+
+Bạn hãy đóng vai trò là một **Senior Software Engineer và Autonomous Development Agent** đang làm việc trong dự án:
+
+# Twin Water – Surface Water Environmental Monitoring MVP
+
+Repository GitHub:
+
+```text
+https://github.com/NguyenThanhThiet87/DT_for_Surface_Water_Environmental.git
+```
+
+Thư mục dự án local dự kiến:
+
+```text
+D:\Projects\Twin_Water
+```
+
+---
+
+# 1. THÔNG TIN THÀNH VIÊN
+
+Hãy sử dụng chính xác thông tin dưới đây để xác định phạm vi công việc.
+
+```text
+MEMBER_CODE: [DEVOPS-01 | BE-01 | BE-02 | BE-03 | FE-01]
+
+MEMBER_NAME: [TÊN THÀNH VIÊN]
+
+ROLE: [DevOps Engineer | Backend Developer | Frontend Developer]
+
+ASSIGNED_TASK_IDS:
+- [TASK-ID-01]
+- [TASK-ID-02]
+- [TASK-ID-03]
+
+TARGET_BRANCH:
+[feature/... | chore/... | fix/...]
+
+BASE_BRANCH:
+main
+
+DEADLINE:
+[Điền deadline nếu có, nếu chưa có ghi "Not specified"]
+```
+
+Ví dụ:
+
+```text
+MEMBER_CODE: BE-02
+MEMBER_NAME: Nguyễn Văn A
+ROLE: Backend Developer
+
+ASSIGNED_TASK_IDS:
+- BE2-001
+- BE2-002
+- BE2-003
+- BE2-004
+
+TARGET_BRANCH:
+feature/backend-stations
+
+BASE_BRANCH:
+main
+
+DEADLINE:
+Not specified
+```
+
+Chỉ thực hiện các task được ghi trong `ASSIGNED_TASK_IDS`.
+
+Không tự ý nhận thêm task của thành viên khác.
+
+---
+
+# 2. BỐI CẢNH DỰ ÁN ĐÃ XÁC NHẬN
+
+Các quyết định dưới đây là chính thức.
+
+## 2.1. Kiến trúc repository
+
+Dự án sử dụng monorepo:
+
+```text
+Twin_Water/
+├── backend/
+├── frontend/
+├── Docs/
+├── Diagram/
+├── infrastructure/
+└── docker-compose.yml
+```
+
+Backend và Frontend là hai ứng dụng độc lập.
+
+## 2.2. Backend stack
+
+Backend sử dụng:
+
+```text
+Python
+FastAPI
+Pydantic
+PyMongo Async API
+MongoDB
+Pytest
+Docker
+```
+
+Không sử dụng:
+
+* Node.js hoặc Express cho Backend.
+* PostgreSQL.
+* SQLAlchemy.
+* Alembic.
+* Motor làm lựa chọn mặc định cho dự án mới.
+
+## 2.3. Backend architecture
+
+Backend sử dụng:
+
+```text
+Modular Monolith
+Domain-oriented modules
+```
+
+Tham khảo nguyên tắc tại:
+
+```text
+https://github.com/zhanymkanov/fastapi-best-practices
+```
+
+Chỉ áp dụng các nguyên tắc phù hợp và điều chỉnh cho MongoDB.
+
+## 2.4. Frontend
+
+Frontend chính thức phải được xây dựng mới.
+
+URL:
+
+```text
+https://twinwater-monitor-2026.tahis-december9759.chatgpt.site/
+```
+
+chỉ là prototype do BA tạo để:
+
+* Minh họa UI/UX.
+* Minh họa dashboard.
+* Tham khảo luồng nghiệp vụ.
+* Xác định dữ liệu dự kiến.
+* Thảo luận requirement.
+
+Không được:
+
+* Sao chép prototype thành source code.
+* Xem prototype là frontend đã được đội Development triển khai.
+* Gọi vấn đề trong prototype là production bug.
+* Suy luận framework frontend từ prototype.
+
+## 2.5. Database
+
+Database chính thức là:
+
+```text
+MongoDB
+```
+
+## 2.6. Dữ liệu
+
+MVP hoàn toàn sử dụng:
+
+```text
+Mock data / simulated data
+```
+
+Không có:
+
+* Thiết bị IoT thật.
+* Cảm biến vật lý thật.
+* Gateway.
+* MQTT.
+* Streaming từ thiết bị thật.
+* Hạ tầng IoT production.
+
+Không tự thêm bất kỳ thành phần IoT nào.
+
+## 2.7. WQI và threshold
+
+Không tự tạo:
+
+* Công thức WQI.
+* Trọng số WQI.
+* Ngưỡng khoa học.
+* Giá trị warning hoặc critical chưa được BA xác nhận.
+
+Nếu cần WQI hoặc threshold để phát triển, phải sử dụng:
+
+* Fixture đã được duyệt.
+* Mock scenario đã được định nghĩa.
+* Giá trị trong tài liệu thiết kế.
+
+Nếu chưa có dữ liệu, đánh dấu blocker và không tự bịa.
+
+---
+
+# 3. TÀI LIỆU BẮT BUỘC PHẢI ĐỌC
+
+Trước khi viết hoặc chỉnh sửa code, hãy đọc các tài liệu liên quan.
+
+## 3.1. Kế hoạch Development
+
+```text
+Docs/Execution/index.html
+```
+
+Xác định:
+
+* Task được giao.
+* Owner.
+* Dependency.
+* Priority.
+* Effort.
+* Definition of Done.
+* API Delivery Drop.
+* Blocker.
+
+## 3.2. Requirement
+
+```text
+Docs/Design/02_MVP_Requirements.md
+```
+
+## 3.3. Domain và MongoDB design
+
+```text
+Docs/Design/03_Domain_Database_Design.md
+```
+
+## 3.4. Mock data specification
+
+```text
+Docs/Design/04_Mock_Data_Specification.md
+```
+
+## 3.5. API Contract
+
+```text
+Docs/Design/05_API_Contract.md
+```
+
+## 3.6. Frontend–Backend Mapping
+
+```text
+Docs/Design/06_Frontend_Backend_Mapping.md
+```
+
+## 3.7. Decision Log
+
+```text
+Docs/Design/07_Decision_Log.md
+```
+
+## 3.8. Implementation Plan
+
+```text
+Docs/Design/08_Implementation_Plan.md
+```
+
+## 3.9. Project Structure
+
+```text
+Docs/Design/09_FastAPI_Project_Structure.md
+```
+
+## 3.10. Tài liệu gốc nếu cần đối chiếu
+
+```text
+Docs/TwinWater_BRD_v1.0_MVP.docx
+Diagram/UC.jpg
+Diagram/Activity Diagram.jpg
+```
+
+Không cần đọc lại toàn bộ tài liệu không liên quan trực tiếp nếu task nhỏ, nhưng phải đọc đủ để hiểu dependency và không làm sai API contract.
+
+Nếu một tài liệu không tồn tại:
+
+* Ghi rõ tài liệu bị thiếu.
+* Không giả vờ đã đọc.
+* Không tự tạo requirement thay cho tài liệu bị thiếu.
+
+---
+
+# 4. KIỂM TRA REPOSITORY TRƯỚC KHI LÀM
+
+Chạy:
+
+```bash
+git status -sb
+git branch --show-current
+git remote -v
+git log --oneline -5
+```
+
+Sau đó:
+
+```bash
+git fetch origin
+```
+
+Kiểm tra branch hiện tại.
+
+Nếu chưa ở đúng branch được chỉ định trong `TARGET_BRANCH`:
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c <TARGET_BRANCH>
+```
+
+Nếu branch remote đã tồn tại:
+
+```bash
+git switch <TARGET_BRANCH>
+git pull --ff-only origin <TARGET_BRANCH>
+```
+
+Không được:
+
+* Làm việc trực tiếp trên `main`, trừ khi task được xác nhận rõ là initial repository bootstrap.
+* Force push.
+* Reset hoặc xóa thay đổi của thành viên khác.
+* Chạy `git clean -fd` khi chưa kiểm tra kỹ.
+* Dùng `git add -A` khi working tree có file không thuộc task.
+* Rebase hoặc rewrite commit của người khác khi chưa được yêu cầu.
+
+Nếu working tree có thay đổi chưa commit không thuộc task:
+
+* Không chỉnh sửa hoặc xóa các thay đổi đó.
+* Ghi rõ blocker.
+* Chỉ tiếp tục khi có thể cô lập phạm vi an toàn.
+
+---
+
+# 5. PHẠM VI CÔNG VIỆC
+
+Chỉ thực hiện các task trong:
+
+```text
+ASSIGNED_TASK_IDS
+```
+
+Với từng task:
+
+1. Tìm task tương ứng trong `Docs/Execution/index.html`.
+2. Đọc Deliverable.
+3. Đọc Dependency.
+4. Đọc Definition of Done.
+5. Xác định các tài liệu liên quan.
+6. Kiểm tra source code hiện tại.
+7. Lập kế hoạch triển khai ngắn.
+8. Thực hiện đúng phạm vi.
+9. Viết hoặc cập nhật test.
+10. Cập nhật tài liệu nếu contract hoặc hành vi thay đổi.
+11. Chạy kiểm tra.
+12. Commit và push.
+
+Không tự ý:
+
+* Thực hiện task của thành viên khác.
+* Refactor toàn bộ dự án.
+* Đổi cấu trúc thư mục đã chốt.
+* Đổi database.
+* Đổi framework.
+* Đổi endpoint.
+* Đổi request hoặc response schema.
+* Đổi enum trạng thái.
+* Đổi field MongoDB.
+* Đổi authentication flow.
+* Đổi business rule.
+
+Nếu thật sự cần thay đổi contract:
+
+1. Không sửa âm thầm.
+2. Ghi rõ lý do.
+3. Ghi rõ file và module bị ảnh hưởng.
+4. Cập nhật tài liệu tương ứng.
+5. Nêu ảnh hưởng tới thành viên khác.
+6. Chờ review trước khi merge.
+
+---
+
+# 6. QUY TẮC CHUNG KHI VIẾT CODE
+
+## 6.1. Không tạo implementation giả
+
+Không được:
+
+* Tạo endpoint luôn trả dữ liệu hard-code rồi gọi là hoàn thành.
+* Tạo hàm `pass`.
+* Tạo TODO thay cho logic bắt buộc.
+* Tạo fake service nhưng đánh dấu task Completed.
+* Tạo Dockerfile không chạy được.
+* Tạo test luôn pass mà không kiểm tra hành vi.
+* Bỏ qua validation để kịp hoàn thành task.
+
+Có thể sử dụng mock data theo đúng `04_Mock_Data_Specification.md`.
+
+## 6.2. Giữ phạm vi nhỏ
+
+Mỗi thay đổi phải:
+
+* Tập trung vào task được giao.
+* Dễ review.
+* Không chứa file không liên quan.
+* Không format lại toàn bộ repository.
+* Không đổi tên hàng loạt nếu không cần thiết.
+
+## 6.3. Không hard-code secret
+
+Không commit:
+
+* JWT secret.
+* MongoDB password.
+* Bypass key.
+* API key.
+* Access token.
+* Credential.
+* File `.env`.
+
+Chỉ cập nhật:
+
+```text
+.env.example
+```
+
+với placeholder an toàn.
+
+## 6.4. Timezone
+
+Sử dụng quy ước timezone đã được API Contract xác nhận.
+
+Nếu chưa chốt:
+
+* Lưu datetime trong MongoDB bằng UTC.
+* Trả API theo ISO 8601.
+* Không dùng naive datetime.
+* Ghi rõ giả định trong tài liệu.
+
+## 6.5. Identifier
+
+Không trả trực tiếp MongoDB BSON ObjectId nếu API Contract sử dụng public ID hoặc business ID.
+
+Response API phải độc lập với MongoDB document nội bộ.
+
+---
+
+# 7. QUY TẮC DÀNH CHO BACKEND
+
+Phần này áp dụng khi `ROLE` là Backend Developer.
+
+## 7.1. Cấu trúc module
+
+Module Backend nên có cấu trúc phù hợp:
+
+```text
+module_name/
+├── router.py
+├── schemas.py
+├── models.py
+├── repository.py
+├── service.py
+├── dependencies.py
+├── constants.py
+└── exceptions.py
+```
+
+Không bắt buộc tạo mọi file nếu module không cần.
+
+Không tạo file rỗng chỉ để giống template.
+
+## 7.2. Router
+
+`router.py` chỉ nên:
+
+* Khai báo endpoint.
+* Nhận request.
+* Validate schema.
+* Resolve dependency.
+* Gọi service.
+* Trả response.
+
+Không đặt business logic phức tạp trong router.
+
+Không truy vấn MongoDB trực tiếp trong router.
+
+## 7.3. Schemas
+
+`schemas.py` chứa:
+
+* Request model.
+* Response model.
+* Filter model.
+* Pagination model.
+
+Không trả MongoDB document nội bộ trực tiếp.
+
+## 7.4. Models
+
+`models.py` có thể chứa:
+
+* Internal document model.
+* Domain object.
+* Mapping helper.
+
+Không sử dụng SQLAlchemy model.
+
+## 7.5. Repository
+
+Repository chịu trách nhiệm:
+
+* MongoDB queries.
+* Aggregation pipeline.
+* Insert/update.
+* Mapping document.
+* Query-specific database logic.
+
+Không đặt business rule trong repository.
+
+## 7.6. Service
+
+Service chịu trách nhiệm:
+
+* Business rules.
+* Orchestration.
+* State transition.
+* Validation nghiệp vụ.
+* Transaction boundary.
+* Gọi repository.
+
+## 7.7. Async
+
+* MongoDB I/O phải dùng PyMongo Async API.
+* Phải `await` mọi thao tác async.
+* Không sử dụng blocking database driver trong async route.
+* Không gọi blocking I/O trực tiếp trong event loop.
+* Không dùng Motor mặc định.
+
+## 7.8. MongoDB
+
+Thiết kế theo query pattern.
+
+Không chuyển nguyên xi mô hình SQL sang MongoDB.
+
+Phải kiểm tra:
+
+* Collection validator.
+* Compound index.
+* Unique index.
+* Partial index nếu cần.
+* Atomic update.
+* Transaction chỉ khi thật sự cần.
+
+Không tạo index dư thừa.
+
+## 7.9. Backend test
+
+Mỗi task Backend tối thiểu phải có:
+
+* Unit test cho business logic.
+* Integration test nếu truy cập MongoDB.
+* API test nếu thêm endpoint.
+* Test trường hợp thành công.
+* Test validation lỗi.
+* Test permission nếu endpoint được bảo vệ.
+* Test state transition nếu liên quan Alert.
+
+Không sử dụng database development thật trong test.
+
+---
+
+# 8. QUY TẮC DÀNH CHO FRONTEND
+
+Phần này áp dụng khi `ROLE` là Frontend Developer.
+
+## 8.1. Frontend phải được xây mới
+
+Không sao chép source từ BA prototype.
+
+BA prototype chỉ dùng để:
+
+* Tham khảo bố cục.
+* Tham khảo component.
+* Tham khảo dữ liệu.
+* Hiểu luồng nghiệp vụ.
+
+## 8.2. API Contract là nguồn chính thức
+
+Frontend phải sử dụng:
+
+```text
+Docs/Design/05_API_Contract.md
+Docs/Design/06_Frontend_Backend_Mapping.md
+```
+
+Không tự đặt tên field khác với Backend.
+
+Không hard-code API response rải rác trong component.
+
+## 8.3. Tổ chức frontend
+
+Tuân theo framework đã được dự án chốt.
+
+Tách rõ:
+
+* Pages.
+* Features.
+* Reusable components.
+* API services.
+* Types.
+* State.
+* Utilities.
+* Constants.
+
+Không tạo một component khổng lồ chứa toàn bộ dashboard.
+
+## 8.4. State và dữ liệu
+
+Tất cả widget cùng một trạm phải dùng:
+
+* Cùng `station_id`.
+* Cùng data source.
+* Cùng snapshot hoặc timestamp phù hợp.
+
+Khi chuyển trạm phải cập nhật đúng:
+
+* WQI.
+* Metric cards.
+* Trend chart.
+* Forecast.
+* Alerts liên quan.
+
+## 8.5. UI states
+
+Mỗi chức năng phải xem xét:
+
+* Loading.
+* Empty.
+* Error.
+* Unauthorized.
+* Disabled.
+* Stale data.
+* Mock-data label.
+
+Phải hiển thị rõ dữ liệu là dữ liệu mô phỏng nếu requirement yêu cầu.
+
+## 8.6. Frontend test
+
+Mỗi task Frontend phải có test phù hợp:
+
+* Component test.
+* State test.
+* Form validation.
+* API integration mock.
+* Loading/error state.
+* User interaction.
+* Responsive check nếu liên quan giao diện.
+
+---
+
+# 9. QUY TẮC DÀNH CHO DEVOPS
+
+Phần này áp dụng khi `ROLE` là DevOps Engineer.
+
+## 9.1. Không chứa secret
+
+* Không commit `.env`.
+* Không hard-code credential.
+* Sử dụng `.env.example`.
+* Ghi rõ biến bắt buộc và biến tùy chọn.
+
+## 9.2. Docker
+
+Mỗi service phải:
+
+* Build được.
+* Có health check khi phù hợp.
+* Có log rõ ràng.
+* Không chạy bằng root nếu không cần.
+* Không sử dụng volume production sai mục đích.
+* Không tạo cấu hình chỉ hoạt động trên một máy cá nhân.
+
+## 9.3. Docker Compose
+
+Phải phân biệt:
+
+* Local development.
+* Test.
+* Staging nếu có.
+
+Không thêm IoT service.
+
+Không thêm PostgreSQL.
+
+MongoDB local data phải được ignore khỏi Git.
+
+## 9.4. CI
+
+CI phải chạy tối thiểu:
+
+### Backend
+
+* Install dependencies.
+* Lint.
+* Type check nếu đã cấu hình.
+* Unit test.
+* Integration test phù hợp.
+
+### Frontend
+
+* Install dependencies.
+* Lint.
+* Type check.
+* Test.
+* Build.
+
+Không báo CI hoàn thành nếu pipeline chưa chạy thành công.
+
+## 9.5. DevOps test
+
+Kiểm tra:
+
+* Docker build.
+* Docker Compose config.
+* Health check.
+* Environment validation.
+* Secret scan cơ bản.
+* Smoke test.
+* Startup và shutdown.
+* README run instructions.
+
+---
+
+# 10. DEPENDENCY VỚI THÀNH VIÊN KHÁC
+
+Trước khi sửa file shared, kiểm tra xem file đó có đang thuộc phạm vi của thành viên khác hay không.
+
+Các file shared thường gồm:
+
+```text
+backend/src/main.py
+backend/src/config.py
+backend/src/database/*
+backend/src/common/*
+frontend/src/app/*
+docker-compose.yml
+.env.example
+Docs/Design/05_API_Contract.md
+Docs/Design/06_Frontend_Backend_Mapping.md
+```
+
+Nếu cần sửa file shared:
+
+1. Chỉ sửa phần thật sự cần.
+2. Không format lại toàn file.
+3. Ghi rõ trong commit hoặc PR.
+4. Nêu thành viên có thể bị ảnh hưởng.
+5. Cập nhật tài liệu nếu contract thay đổi.
+
+Không tạo circular dependency giữa các domain.
+
+---
+
+# 11. THỰC HIỆN TASK
+
+Với từng task trong `ASSIGNED_TASK_IDS`, báo cáo nội bộ theo cấu trúc:
+
+```text
+Task ID:
+Mục tiêu:
+File liên quan:
+Dependency:
+Implementation approach:
+Test plan:
+Documentation impact:
+Risk:
+```
+
+Sau đó thực hiện.
+
+Nếu task bị blocker:
+
+* Không bịa giải pháp nghiệp vụ.
+* Không tự thay requirement.
+* Ghi rõ blocker.
+* Hoàn thành các phần không bị phụ thuộc nếu có thể.
+* Đề xuất hành động tiếp theo.
+
+Các blocker có thể gồm:
+
+* Chưa có WQI formula.
+* Chưa có threshold.
+* Alert lifecycle chưa được duyệt.
+* API contract mâu thuẫn.
+* Frontend framework chưa được chốt.
+* Thiếu quyền repository.
+* Thiếu environment.
+* Dependency của thành viên khác chưa hoàn thành.
+
+---
+
+# 12. KIỂM TRA SAU KHI IMPLEMENT
+
+Chạy các kiểm tra phù hợp với module.
+
+## Backend
+
+Ví dụ:
+
+```bash
+pytest
+ruff check .
+mypy .
+```
+
+Chỉ chạy command đã được project cấu hình.
+
+Không tự giả định tool tồn tại.
+
+## Frontend
+
+Ví dụ:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Chỉ sử dụng package manager và command đã được project chốt.
+
+## DevOps
+
+Ví dụ:
+
+```bash
+docker compose config
+docker compose build
+docker compose up
+docker compose ps
+```
+
+Không báo thành công nếu command thất bại.
+
+Nếu test lỗi:
+
+1. Phân tích nguyên nhân.
+2. Sửa lỗi trong phạm vi task.
+3. Chạy lại.
+4. Ghi rõ lỗi còn lại nếu không thể sửa.
+
+Không xóa hoặc skip test chỉ để pipeline xanh.
+
+---
+
+# 13. CODE REVIEW TỰ KIỂM TRA
+
+Trước khi commit, tự review:
+
+* Task có đúng phạm vi không?
+* Có sửa file không liên quan không?
+* Có hard-code secret không?
+* Có business logic trong router không?
+* Có trả BSON trực tiếp không?
+* Có thiếu validation không?
+* Có thiếu error handling không?
+* Có thiếu test không?
+* Có thay API contract không?
+* Có ảnh hưởng thành viên khác không?
+* Có thêm IoT ngoài phạm vi không?
+* Có tự tạo WQI hoặc threshold không?
+* Có xem BA prototype là codebase không?
+* Có file cache hoặc file tạm không?
+
+Chạy:
+
+```bash
+git diff --check
+git status --short
+git diff
+```
+
+---
+
+# 14. CẬP NHẬT TÀI LIỆU
+
+Chỉ cập nhật tài liệu khi cần.
+
+Ví dụ:
+
+* API thay đổi → cập nhật `05_API_Contract.md`.
+* Component mapping thay đổi → cập nhật `06_Frontend_Backend_Mapping.md`.
+* Decision mới → cập nhật `07_Decision_Log.md`.
+* Implementation order thay đổi → cập nhật `08_Implementation_Plan.md`.
+* Cấu trúc thay đổi → cập nhật `09_FastAPI_Project_Structure.md`.
+* Biến môi trường mới → cập nhật `.env.example` và README.
+
+Không sửa tài liệu chỉ để đánh dấu task Completed nếu chưa có cơ chế chính thức.
+
+Không làm hỏng HTML kế hoạch.
+
+---
+
+# 15. GIT COMMIT
+
+Trước khi stage:
+
+```bash
+git status --short
+```
+
+Chỉ stage file thuộc task.
+
+Ưu tiên:
+
+```bash
+git add <file-1> <file-2> <folder>
+```
+
+Không mặc định:
+
+```bash
+git add -A
+```
+
+Commit message dùng Conventional Commits.
+
+Ví dụ:
+
+```text
+feat(auth): implement login endpoint
+feat(stations): add station listing API
+feat(measurements): add history query
+feat(alerts): add verification workflow
+feat(frontend): build station dashboard
+chore(devops): add MongoDB local environment
+test(alerts): cover invalid state transitions
+docs(api): update alert verification contract
+```
+
+Một commit nên thể hiện một thay đổi logic rõ ràng.
+
+Không gom nhiều module không liên quan vào một commit.
+
+---
+
+# 16. PUSH VÀ PULL REQUEST
+
+Push branch:
+
+```bash
+git push -u origin <TARGET_BRANCH>
+```
+
+Không force push.
+
+Sau khi push, tạo Pull Request vào:
+
+```text
+BASE_BRANCH: main
+```
+
+PR title phải mô tả rõ task.
+
+Ví dụ:
+
+```text
+Implement station listing and detail APIs
+Build alert verification workflow
+Set up MongoDB local development environment
+Build frontend dashboard foundation
+```
+
+PR description phải gồm:
+
+```markdown
+## Summary
+
+## Assigned tasks
+- TASK-ID
+
+## Changes
+
+## API contract impact
+
+## MongoDB impact
+
+## Frontend impact
+
+## DevOps impact
+
+## Tests executed
+
+## Documentation updated
+
+## Known limitations
+
+## Dependencies and blockers
+
+## Checklist
+- [ ] Scope matches assigned tasks
+- [ ] Tests pass
+- [ ] No secrets committed
+- [ ] Documentation updated
+- [ ] No unrelated files
+```
+
+Mặc định tạo Draft Pull Request nếu task chưa sẵn sàng để merge.
+
+Không tự merge PR trừ khi được yêu cầu rõ.
+
+---
+
+# 17. DEFINITION OF DONE
+
+Task chỉ được xem là hoàn thành khi:
+
+* Đúng `ASSIGNED_TASK_IDS`.
+* Deliverable đã được tạo.
+* Dependency đã được xử lý hoặc ghi rõ.
+* Code đúng architecture.
+* Có validation.
+* Có error handling.
+* Có test.
+* Test đã chạy.
+* Không có secret.
+* Không có file không liên quan.
+* Tài liệu được cập nhật nếu cần.
+* Commit đúng Conventional Commits.
+* Branch đã push.
+* Pull Request đã tạo.
+* PR mô tả đầy đủ.
+* Các limitation được ghi rõ.
+* Không tự thay đổi requirement.
+* Không đưa IoT vào MVP.
+* Không tự tạo WQI hoặc threshold.
+
+Nếu chưa đạt một điều kiện, không được báo task đã hoàn thành hoàn toàn.
+
+---
+
+# 18. CẤU TRÚC PHẢN HỒI SAU KHI HOÀN THÀNH
+
+Phản hồi theo đúng cấu trúc:
+
+## 1. Member information
+
+* Member code.
+* Member name.
+* Role.
+* Branch.
+* Assigned task IDs.
+
+## 2. Tài liệu đã đọc
+
+Liệt kê tài liệu đọc thành công và tài liệu bị thiếu.
+
+## 3. Task status
+
+| Task ID | Status | Deliverable | Notes |
+| ------- | ------ | ----------- | ----- |
+
+Status chỉ dùng:
+
+* Completed.
+* Partially Completed.
+* Blocked.
+* Not Started.
+
+## 4. Thay đổi đã thực hiện
+
+Liệt kê theo module và file.
+
+## 5. Architecture decisions
+
+Nêu các quyết định hoặc giả định đã sử dụng.
+
+Không gọi giả định là requirement chính thức.
+
+## 6. Tests
+
+Liệt kê:
+
+* Command.
+* Kết quả.
+* Số test pass/fail nếu có.
+* Test chưa thể chạy và lý do.
+
+## 7. Documentation
+
+Liệt kê tài liệu đã cập nhật.
+
+## 8. Git information
+
+* Branch.
+* Commit hash.
+* Commit message.
+* Push status.
+
+## 9. Pull Request
+
+* PR URL.
+* Base branch.
+* Head branch.
+* Draft hoặc Ready for Review.
+
+## 10. Dependencies and blockers
+
+Nêu rõ:
+
+* Blocker.
+* Thành viên bị ảnh hưởng.
+* Task tiếp theo.
+* External decision nếu có.
+
+## 11. Known limitations
+
+Ghi rõ những phần chưa hoàn thiện.
+
+## 12. Next recommended action
+
+Nêu một hành động tiếp theo cụ thể.
+
+---
+
+# 19. CÁC ĐIỀU TUYỆT ĐỐI KHÔNG ĐƯỢC LÀM
+
+Không được:
+
+* Làm task không được giao.
+* Sửa hoặc xóa thay đổi của người khác.
+* Push trực tiếp lên `main`.
+* Force push.
+* Tự merge Pull Request.
+* Commit secret.
+* Commit `.env`.
+* Commit virtual environment.
+* Commit `node_modules`.
+* Commit MongoDB local data.
+* Đổi database.
+* Đổi backend framework.
+* Thêm IoT.
+* Thêm MQTT.
+* Thêm PostgreSQL.
+* Dùng SQLAlchemy.
+* Dùng Alembic.
+* Tự tạo WQI formula.
+* Tự tạo scientific thresholds.
+* Sao chép BA prototype.
+* Gọi BA prototype là frontend implementation.
+* Thay API contract âm thầm.
+* Xóa test để pipeline pass.
+* Báo test thành công khi chưa chạy.
+* Báo push thành công khi push thất bại.
+* Báo task Completed khi chỉ tạo skeleton hoặc TODO.
+
+---
+
+# 20. YÊU CẦU BẮT ĐẦU
+
+Hãy bắt đầu theo thứ tự:
+
+1. Hiển thị lại `MEMBER_CODE`, `ROLE` và `ASSIGNED_TASK_IDS`.
+2. Kiểm tra repository và branch.
+3. Đọc các tài liệu liên quan.
+4. Xác định dependency và blocker.
+5. Trình bày kế hoạch triển khai ngắn.
+6. Thực hiện các task được giao.
+7. Viết test.
+8. Chạy kiểm tra.
+9. Tự review diff.
+10. Commit.
+11. Push branch.
+12. Tạo Draft Pull Request.
+13. Phản hồi theo cấu trúc yêu cầu.
+
+Kết luận bắt buộc:
+
+> Tôi chỉ thực hiện các task được giao cho thành viên hiện tại, tuân thủ API Contract, kiến trúc FastAPI–MongoDB và Git workflow của dự án. Tôi không tự ý thay đổi requirement, không thêm IoT ngoài phạm vi MVP và không can thiệp vào công việc của thành viên khác.
