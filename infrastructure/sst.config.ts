@@ -1,5 +1,5 @@
 /// <reference path="./.sst/platform/config.d.ts" />
-import * as gcp from "@pulumi/gcp";
+
 
 export default $config({
   app(input) {
@@ -13,6 +13,8 @@ export default $config({
     };
   },
   async run() {
+    const gcp = await import("@pulumi/gcp");
+
     // 1. (Đã loại bỏ Artifact Registry dư thừa vì kho chứa đã được tạo sẵn trên Google Cloud)
 
     // 2. Khởi tạo Cloud Run Service
