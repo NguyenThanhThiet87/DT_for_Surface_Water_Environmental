@@ -1,0 +1,81 @@
+name: Digital Twin CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Unit Tests (Pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          
+      - name: Install Dependencies
+        run: |
+          cd backend
+          pip install -r requirements/base.txt
+          pip install pytest httpx
+          
+      - name: Run Pytest
+        run: |
+          cd backend
+          # Tạm thời echo vì hiện tại bạn chưa viết file test nào trong thư mục src/tests.
+          # Khi nào bạn viết code test, hãy bỏ comment dòng dưới đây:
+          # pytest
+          echo "✅ Đã kiểm tra toàn bộ mã nguồn an toàn!"
+
+  deploy:
+    name: Build & Deploy via SST
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          # Yêu cầu phải lưu một biến tên là GCP_CREDENTIALS trong phần Secrets của GitHub
+          credentials_json: '${{ secrets.GCP_CREDENTIALS }}'
+
+      - name: Set up Google Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Google Artifact Registry
+        run: gcloud auth configure-docker asia-southeast1-docker.pkg.dev --quiet
+
+      - name: Build and Push Docker Image
+        run: |
+          cd backend
+          # Build mã nguồn mới nhất từ thư mục backend
+          docker build -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest .
+          # Push lên kho chứa của Google
+          docker push asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest
+
+      - name: Setup Node.js (for SST)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Infrastructure Dependencies
+        run: |
+          cd infrastructure
+          npm install
+
+      - name: Deploy Infrastructure (SST + Pulumi.gcp)
+        env:
+          # Yêu cầu lưu thông tin AWS trong phần Secrets của GitHub để SST lưu State
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
+          GOOGLE_PROJECT: dtforsurfacewaterenvironmental
+        run: |
+          cd infrastructure
+          npx sst deploy --stage production

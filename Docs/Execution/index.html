@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin Water MVP - Technical Execution Plan</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span>💧 Twin Water Dev</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#overview" class="active">1. Project Overview</a></li>
+          <li><a href="#team">2. Team Structure (5 Devs)</a></li>
+          <li><a href="#taskboard">3. Comprehensive Task Board</a></li>
+          <li><a href="#drops">4. API Delivery Drops</a></li>
+          <li><a href="#dependencies">5. Dependency Matrix</a></li>
+          <li><a href="#milestones">6. Milestones (M0 - M7)</a></li>
+          <li><a href="#risks">7. Risk Register</a></li>
+          <li><a href="#external-decisions">8. External Decisions Needed</a></li>
+          <li><a href="#git-workflow">9. Git Workflow & Pairing</a></li>
+          <li><a href="#dod">10. Definition of Done</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="page-header">
+        <h1>TWIN WATER MVP — TECHNICAL DEVELOPMENT EXECUTION PLAN</h1>
+        <p>Kế hoạch Thực thi Kỹ thuật Chi tiết dành riêng cho Đội phát triển (5 thành viên). Quản lý theo Monorepo, FastAPI Backend & MongoDB Engine.</p>
+      </header>
+
+      <!-- Critical Warnings Banners -->
+      <div class="alert-banner warning">
+        <strong>⚠️ PHẠM VI DỮ LIỆU MÔ PHỎNG (MOCK DATA ONLY):</strong>
+        Dự án Twin Water MVP hoàn toàn sử dụng 100% Mock Data / Simulated Data. Không có cảm biến vật lý thật, không có Edge Gateway, MQTT Broker hay hạ tầng phần cứng IoT thật trong phạm vi này.
+      </div>
+
+      <div class="alert-banner important">
+        <strong>⚠️ RANH GIỚI FRONTEND PROTOTYPE:</strong>
+        Link demo URL <code>https://twinwater-monitor-2026.tahis-december9759.chatgpt.site/</code> là **Prototype do BA xây dựng** để minh họa ý tưởng UI/UX. Đội phát triển chưa làm Frontend chính thức và sẽ tự khởi tạo codebase mới sạch sẽ trong <code>frontend/</code>. Tuyệt đối KHÔNG sao chép prototype vào mã nguồn sản phẩm.
+      </div>
+
+      <!-- Section 1: Overview -->
+      <section id="overview">
+        <h2>1. PROJECT OVERVIEW</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+          <div>
+            <p><strong>Tên dự án:</strong> Twin Water Surface Water Monitoring System MVP</p>
+            <p><strong>Mục tiêu:</strong> Giám sát thử nghiệm chất lượng nước mặt 5 trạm quan trắc (Cái Khế, Ninh Kiều, Hưng Lợi, Cái Răng, Ô Môn).</p>
+            <p><strong>Repository GitHub:</strong> <a href="https://github.com/NguyenThanhThiet87/DT_for_Surface_Water_Environmental.git" target="_blank">NguyenThanhThiet87/DT_for_Surface_Water_Environmental</a></p>
+          </div>
+          <div>
+            <p><strong>Backend Stack:</strong> Python 3.11+, FastAPI, Pydantic v2, PyMongo Async API</p>
+            <p><strong>Database Engine:</strong> MongoDB 6.0+ (Full Snapshot Time-series Documents)</p>
+            <p><strong>Monorepo Layout:</strong> <code>backend/</code> và <code>frontend/</code> phân tách hoàn toàn</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Team Overview -->
+      <section id="team">
+        <h2>2. DEV TEAM STRUCTURE (ĐÚNG 5 THÀNH VIÊN)</h2>
+        <p style="margin-bottom: 16px; color: var(--text-muted);">Đội phát triển gồm đúng 5 kỹ sư. Không có role QA riêng, BA hay PO trong đội dev. Công tác kiểm thử và bảo đảm chất lượng được phân chia cho các thành viên devops và backend/frontend developers.</p>
+        
+        <div class="team-grid">
+          <div class="member-card devops">
+            <span class="badge">DEVOPS-01</span>
+            <h3>DevOps Engineer</h3>
+            <ul>
+              <li>Quản trị Monorepo & Git workflows</li>
+              <li>Docker Compose local (Backend, Frontend, MongoDB)</li>
+              <li>Biến môi trường & CI/CD Pipelines</li>
+              <li>Smoke testing & Integration testing</li>
+              <li>Release Checklist & Deployment docs</li>
+            </ul>
+          </div>
+
+          <div class="member-card be1">
+            <span class="badge">BE-01</span>
+            <h3>Backend Developer 1</h3>
+            <ul>
+              <li>FastAPI Core Skeleton & Config</li>
+              <li>PyMongo Async Client Manager</li>
+              <li>JWT Authentication & Auth Module</li>
+              <li>RBAC Dependencies & Role permissions</li>
+              <li>Shared Error Handling & Response Envelopes</li>
+            </ul>
+          </div>
+
+          <div class="member-card be2">
+            <span class="badge">BE-02</span>
+            <h3>Backend Developer 2</h3>
+            <ul>
+              <li>Domain Stations & Water Bodies</li>
+              <li>Domain Measurements (Full Snapshot 8 chỉ số)</li>
+              <li>Query 36 bản ghi lịch sử SVG Chart</li>
+              <li>MongoDB Compound Indexes Optimization</li>
+              <li>Domain Forecast Mock AI Trajectories</li>
+            </ul>
+          </div>
+
+          <div class="member-card be3">
+            <span class="badge">BE-03</span>
+            <h3>Backend Developer 3</h3>
+            <ul>
+              <li>Domain Alerts Engine & Status Machine</li>
+              <li>Verification Workflow (CONFIRMED/REJECTED)</li>
+              <li>Domain Notification Mocks (PUBLISHED)</li>
+              <li>Domain Mock Scenarios & Reset Tools</li>
+              <li>Audit Logging Engine (audit_logs collection)</li>
+            </ul>
+          </div>
+
+          <div class="member-card fe1">
+            <span class="badge">FE-01</span>
+            <h3>Frontend Developer</h3>
+            <ul>
+              <li>Đánh giá & Khởi tạo Codebase Frontend mới (`frontend/`)</li>
+              <li>Routing, API Client & Auth State</li>
+              <li>Dashboard Layout, Station Select & Metric Cards</li>
+              <li>Dynamic SVG Trend Chart (36 points)</li>
+              <li>AI Forecast Widget & Verification Modal Popups</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Comprehensive Task Board -->
+      <section id="taskboard">
+        <h2>3. COMPREHENSIVE DEV TASK BOARD</h2>
+        <div class="alert-banner warning" style="margin-bottom: 16px;">
+          <em>Lưu ý: Checkbox đánh giá tiến độ dưới đây chỉ lưu tạm thời trên Trình duyệt hiện tại (localStorage) và không thay thế công cụ quản lý task chính thức.</em>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="controls-bar">
+          <div class="control-group">
+            <label>Thành viên (Owner)</label>
+            <select id="filter-member">
+              <option value="">-- Tất cả thành viên --</option>
+              <option value="DEVOPS-01">DEVOPS-01 (DevOps)</option>
+              <option value="BE-01">BE-01 (Foundation/Auth)</option>
+              <option value="BE-02">BE-02 (Stations/Metrics)</option>
+              <option value="BE-03">BE-03 (Alerts/Scenarios)</option>
+              <option value="FE-01">FE-01 (Frontend)</option>
+              <option value="TEAM">TEAM (Toàn đội)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Workstream</label>
+            <select id="filter-workstream">
+              <option value="">-- Tất cả Workstreams --</option>
+              <option value="DevOps">DevOps & Environments</option>
+              <option value="Backend Foundation">Backend Foundation</option>
+              <option value="Auth">Auth & RBAC</option>
+              <option value="Stations">Stations & Metrics</option>
+              <option value="Alerts">Alerts & Verification</option>
+              <option value="Frontend">Frontend Application</option>
+              <option value="Integration">Integration & E2E</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Độ ưu tiên</label>
+            <select id="filter-priority">
+              <option value="">-- Tất cả Priority --</option>
+              <option value="P0">P0 (Critical)</option>
+              <option value="P1">P1 (High)</option>
+              <option value="P2">P2 (Medium)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Tìm kiếm Task</label>
+            <input type="text" id="search-task" placeholder="Nhập từ khóa...">
+          </div>
+        </div>
+
+        <!-- Task Table -->
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Done</th>
+                <th>Task ID</th>
+                <th>Owner</th>
+                <th>Workstream</th>
+                <th>Tên công việc</th>
+                <th>Phụ thuộc</th>
+                <th>Priority</th>
+                <th>Effort</th>
+                <th>Status</th>
+                <th>Sản phẩm bàn giao</th>
+              </tr>
+            </thead>
+            <tbody id="task-table-body">
+              <!-- DevOps Tasks -->
+              <tr data-owner="DEVOPS-01" data-workstream="DevOps" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="DO-001"></td>
+                <td><strong>DO-001</strong></td>
+                <td><span class="tag owner-DEVOPS-01">DEVOPS-01</span></td>
+                <td>DevOps</td>
+                <td>Khởi tạo và chuẩn hóa Git monorepo structure (`backend/`, `frontend/`)</td>
+                <td>None</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (1d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Monorepo Tree</td>
+              </tr>
+              <tr data-owner="DEVOPS-01" data-workstream="DevOps" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="DO-005"></td>
+                <td><strong>DO-005</strong></td>
+                <td><span class="tag owner-DEVOPS-01">DEVOPS-01</span></td>
+                <td>DevOps</td>
+                <td>Thiết kế Docker Compose local quản lý Backend, Frontend & MongoDB</td>
+                <td>DO-001</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>docker-compose.yml</td>
+              </tr>
+              <tr data-owner="DEVOPS-01" data-workstream="DevOps" data-status="Pending" data-priority="P1">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="DO-008"></td>
+                <td><strong>DO-008</strong></td>
+                <td><span class="tag owner-DEVOPS-01">DEVOPS-01</span></td>
+                <td>DevOps</td>
+                <td>Thiết lập CI GitHub Actions cho Backend pytest & ruff linting</td>
+                <td>DO-001</td>
+                <td><span class="tag priority-P1">P1</span></td>
+                <td>M (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>.github/workflows/ci.yml</td>
+              </tr>
+
+              <!-- BE-01 Tasks -->
+              <tr data-owner="BE-01" data-workstream="Backend Foundation" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE1-001"></td>
+                <td><strong>BE1-001</strong></td>
+                <td><span class="tag owner-BE-01">BE-01</span></td>
+                <td>Backend Foundation</td>
+                <td>Khởi tạo FastAPI project structure trong `backend/src/`</td>
+                <td>DO-001</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (1d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>FastAPI Skeleton</td>
+              </tr>
+              <tr data-owner="BE-01" data-workstream="Backend Foundation" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE1-003"></td>
+                <td><strong>BE1-003</strong></td>
+                <td><span class="tag owner-BE-01">BE-01</span></td>
+                <td>Backend Foundation</td>
+                <td>Thiết lập PyMongo Async MongoClient Manager (`src/database/client.py`)</td>
+                <td>BE1-001</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>MongoDB Client Manager</td>
+              </tr>
+              <tr data-owner="BE-01" data-workstream="Auth" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE1-008"></td>
+                <td><strong>BE1-008</strong></td>
+                <td><span class="tag owner-BE-01">BE-01</span></td>
+                <td>Auth</td>
+                <td>Xây dựng API đăng nhập `/api/v1/auth/login` trả về JWT Token</td>
+                <td>BE1-003</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Login Endpoint</td>
+              </tr>
+
+              <!-- BE-02 Tasks -->
+              <tr data-owner="BE-02" data-workstream="Stations" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE2-003"></td>
+                <td><strong>BE2-003</strong></td>
+                <td><span class="tag owner-BE-02">BE-02</span></td>
+                <td>Stations</td>
+                <td>Xây dựng API danh sách trạm `/api/v1/stations` & chi tiết trạm</td>
+                <td>BE1-003</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Stations APIs</td>
+              </tr>
+              <tr data-owner="BE-02" data-workstream="Stations" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE2-007"></td>
+                <td><strong>BE2-007</strong></td>
+                <td><span class="tag owner-BE-02">BE-02</span></td>
+                <td>Stations</td>
+                <td>Xây dựng API `/measurements/latest` (Full Snapshot 8 thông số)</td>
+                <td>BE2-003</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Latest Measurement API</td>
+              </tr>
+              <tr data-owner="BE-02" data-workstream="Stations" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE2-009"></td>
+                <td><strong>BE2-009</strong></td>
+                <td><span class="tag owner-BE-02">BE-02</span></td>
+                <td>Stations</td>
+                <td>Xây dựng query lấy 36 bản ghi lịch sử cho biểu đồ SVG `/history`</td>
+                <td>BE2-007</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>History Chart API</td>
+              </tr>
+
+              <!-- BE-03 Tasks -->
+              <tr data-owner="BE-03" data-workstream="Alerts" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE3-004"></td>
+                <td><strong>BE3-004</strong></td>
+                <td><span class="tag owner-BE-03">BE-03</span></td>
+                <td>Alerts</td>
+                <td>Xây dựng API danh sách & chi tiết Cảnh báo `/api/v1/alerts`</td>
+                <td>BE2-007</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (3d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Alerts APIs</td>
+              </tr>
+              <tr data-owner="BE-03" data-workstream="Alerts" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE3-006"></td>
+                <td><strong>BE3-006</strong></td>
+                <td><span class="tag owner-BE-03">BE-03</span></td>
+                <td>Alerts</td>
+                <td>Xây dựng API Xác minh Cảnh báo `/alerts/{id}/verify` (CONFIRM/REJECT)</td>
+                <td>BE3-004</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (3d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Verification API</td>
+              </tr>
+              <tr data-owner="BE-03" data-workstream="Alerts" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="BE3-015"></td>
+                <td><strong>BE3-015</strong></td>
+                <td><span class="tag owner-BE-03">BE-03</span></td>
+                <td>Alerts</td>
+                <td>Xây dựng API Trigger kịch bản bất thường `/mock/trigger-anomaly`</td>
+                <td>BE3-004</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Trigger Anomaly API</td>
+              </tr>
+
+              <!-- FE-01 Tasks -->
+              <tr data-owner="FE-01" data-workstream="Frontend" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="FE1-002"></td>
+                <td><strong>FE1-002</strong></td>
+                <td><span class="tag owner-FE-01">FE-01</span></td>
+                <td>Frontend</td>
+                <td>Khởi tạo codebase Frontend mới trong `frontend/` (React/Vite)</td>
+                <td>DO-001</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>S (2d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Frontend Codebase</td>
+              </tr>
+              <tr data-owner="FE-01" data-workstream="Frontend" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="FE1-009"></td>
+                <td><strong>FE1-009</strong></td>
+                <td><span class="tag owner-FE-01">FE-01</span></td>
+                <td>Frontend</td>
+                <td>Xây dựng Component Dashboard, WQI Gauge & 8 Metric Cards UI</td>
+                <td>FE1-002</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (3d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Dashboard Metrics UI</td>
+              </tr>
+              <tr data-owner="FE-01" data-workstream="Frontend" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="FE1-012"></td>
+                <td><strong>FE1-012</strong></td>
+                <td><span class="tag owner-FE-01">FE-01</span></td>
+                <td>Frontend</td>
+                <td>Xây dựng Component Biểu đồ SVG Trend Chart (vẽ động 36 bản ghi)</td>
+                <td>FE1-009</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>M (3d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Dynamic SVG Chart</td>
+              </tr>
+              <tr data-owner="FE-01" data-workstream="Frontend" data-status="Pending" data-priority="P0">
+                <td><input type="checkbox" class="task-checkbox" data-task-id="FE1-015"></td>
+                <td><strong>FE1-015</strong></td>
+                <td><span class="tag owner-FE-01">FE-01</span></td>
+                <td>Frontend</td>
+                <td>Xây dựng Modal Popup Xác minh Cảnh báo (Confirm/Reject + nhập lý do)</td>
+                <td>FE1-009</td>
+                <td><span class="tag priority-P0">P0</span></td>
+                <td>L (4d)</td>
+                <td><span class="tag status-Pending">Pending</span></td>
+                <td>Alert Verify Modal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 4: API Delivery Drops -->
+      <section id="drops">
+        <h2>4. API DELIVERY DROPS SCHEDULE</h2>
+        <div class="drop-card">
+          <h3>Drop 0 — Monorepo Bootstrap (Owner: DEVOPS-01, BE-01, FE-01)</h3>
+          <p>Bàn giao: Cấu trúc thư mục Monorepo, Docker Compose blueprint, HTML Execution Plan, Git workflows & Github templates.</p>
+        </div>
+        <div class="drop-card">
+          <h3>Drop 1 — Core Read APIs (Owner: BE-01, BE-02)</h3>
+          <p>Bàn giao API: <code>POST /auth/login</code>, <code>GET /stations</code>, <code>GET /stations/{id}/measurements/latest</code>. FE-01 tích hợp Dashboard Layout, WQI Gauge & Metric Cards.</p>
+        </div>
+        <div class="drop-card">
+          <h3>Drop 2 — Charts & AI Forecast APIs (Owner: BE-02)</h3>
+          <p>Bàn giao API: <code>GET /measurements/history</code> (36 bản ghi), <code>GET /forecast</code>. FE-01 tích hợp Biểu đồ SVG & AI Forecast Widget.</p>
+        </div>
+        <div class="drop-card">
+          <h3>Drop 3 — Alerts & Verification Workflow (Owner: BE-03)</h3>
+          <p>Bàn giao API: <code>GET /alerts</code>, <code>POST /verify</code>, <code>POST /notifications</code>, <code>POST /mock/trigger-anomaly</code>. FE-01 tích hợp Modal Xác minh & Nút Trigger Anomaly.</p>
+        </div>
+      </section>
+
+      <!-- Section 5: Dependencies -->
+      <section id="dependencies">
+        <h2>5. DEPENDENCY MATRIX</h2>
+        <p><strong>Trình tự bắt buộc:</strong> Monorepo Bootstrap (DO-001) ➔ FastAPI/Mongo Client Setup (BE1-003) ➔ Station & Metric APIs (BE2-007) ➔ Alert Engine (BE3-004) ➔ Frontend API Integration (FE1-024) ➔ E2E Demo Test (TEAM).</p>
+      </section>
+
+      <!-- Section 6: Milestones -->
+      <section id="milestones">
+        <h2>6. MILESTONE TIMELINE</h2>
+        <ul style="list-style: none; padding-left: 0;">
+          <li style="margin-bottom: 12px;">📌 <strong>M0 — Documentation Approved:</strong> Tất cả tài liệu phân tích và thiết kế đã được khóa.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M1 — Repository Bootstrapped:</strong> Monorepo backend/ & frontend/ sẵn sàng, Docker Compose chạy MongoDB local.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M2 — Foundations Ready:</strong> FastAPI Skeleton & Frontend Codebase mới khởi tạo xong.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M3 — Core APIs Ready:</strong> Bàn giao API Login, Trạm và Số liệu tức thời.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M4 — Dashboard Integrated:</strong> Frontend vẽ biểu đồ SVG động 36 bản ghi từ API.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M5 — Alert Workflow Ready:</strong> Luồng Cán bộ bấm Confirm/Reject có lưu lý do hoàn chỉnh.</li>
+          <li style="margin-bottom: 12px;">📌 <strong>M6 — MVP E2E Ready:</strong> Chạy mượt mà 10/10 bước nghiệm thu demo trên Docker Compose.</li>
+        </ul>
+      </section>
+
+      <!-- Section 7: Risk Register -->
+      <section id="risks">
+        <h2>7. DEV TEAM RISK REGISTER</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Rủi ro (Risk)</th>
+                <th>Thành viên ảnh hưởng</th>
+                <th>Mức độ</th>
+                <th>Biện pháp Giảm thiểu (Mitigation)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Không có QA Team riêng</td>
+                <td>Toàn bộ 5 Devs</td>
+                <td><span class="tag priority-P0">High</span></td>
+                <td>Mỗi Dev tự viết Pytest / Frontend Test cho module của mình. Khởi chạy E2E checklist chung trước release.</td>
+              </tr>
+              <tr>
+                <td>BA Prototype bị hiểu nhầm là Codebase sản phẩm</td>
+                <td>FE-01</td>
+                <td><span class="tag priority-P0">High</span></td>
+                <td>Khẳng định rõ prototype chỉ dùng tham khảo UI/UX. FE-01 khởi tạo codebase mới hoàn toàn trong `frontend/`.</td>
+              </tr>
+              <tr>
+                <td>Công thức WQI chưa có tài liệu chính thức</td>
+                <td>BE-02</td>
+                <td><span class="tag priority-P1">Medium</span></td>
+                <td>Giữ nguyên giá trị WQI giả lập đi kèm kịch bản seed. Không tự chế công thức toán học backend.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 8: External Decisions Needed -->
+      <section id="external-decisions">
+        <h2>8. EXTERNAL DECISIONS NEEDED (CHỜ BA / PRODUCT OWNER)</h2>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Decision ID</th>
+                <th>Nội dung cần xác nhận</th>
+                <th>Trạng thái</th>
+                <th>Dev Owner theo dõi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>DEC-08</strong></td>
+                <td>Xác nhận chính thức đưa Web UI Admin sang Phase 2 (MVP quản trị qua Seed Script)</td>
+                <td><span class="tag status-Blocked">Blocked - External Decision</span></td>
+                <td>BE-01</td>
+              </tr>
+              <tr>
+                <td><strong>DEC-05</strong></td>
+                <td>Cung cấp công thức WQI chính thức và Dải ngưỡng khoa học cho 5 trạm</td>
+                <td><span class="tag status-Blocked">Blocked - External Decision</span></td>
+                <td>BE-02</td>
+              </tr>
+              <tr>
+                <td><strong>DEC-FE-002</strong></td>
+                <td>Phê duyệt Framework chính thức cho mã nguồn Frontend mới (React/Vite)</td>
+                <td><span class="tag status-Blocked">Blocked - External Decision</span></td>
+                <td>FE-01</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 9: Git Workflow -->
+      <section id="git-workflow">
+        <h2>9. GIT WORKFLOW & PAIR REVIEWING</h2>
+        <p><strong>Cú pháp Naming Branch:</strong> <code>feature/backend-auth</code>, <code>feature/backend-stations</code>, <code>feature/backend-alerts</code>, <code>feature/frontend-dashboard</code>.</p>
+        <p><strong>Quy tắc Pair Code Review:</strong></p>
+        <ul style="margin-left: 20px; margin-top: 8px;">
+          <li>BE-01 review BE-02</li>
+          <li>BE-02 review BE-03</li>
+          <li>BE-03 review BE-01</li>
+          <li>FE-01 review các PR thay đổi API Contract của Backend</li>
+          <li>DEVOPS-01 review Docker, CI & Deployment PRs</li>
+        </ul>
+      </section>
+
+      <!-- Section 10: Definition of Done -->
+      <section id="dod">
+        <h2>10. DEFINITION OF DONE (DOD)</h2>
+        <ul style="margin-left: 20px;">
+          <li><strong>Backend Task:</strong> Code đúng domain module, không chứa business logic trong router, có validation schema, có Pytest test cases, tuân thủ API contract, được 1 BE dev review.</li>
+          <li><strong>Frontend Task:</strong> Code trong `frontend/`, xử lý đủ Loading / Empty / Error states, không copy source prototype BA, được FE dev test kỹ với API contract.</li>
+          <li><strong>DevOps Task:</strong> Đã thử nghiệm chạy lại trên máy khác thành công, không commit secret `.env`, Docker Compose khởi chạy mượt mà.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

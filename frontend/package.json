@@ -1,0 +1,13 @@
+{
+  "name": "twin-water-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "echo \"FE-01 will initialize frontend framework script\" && exit 0",
+    "build": "echo \"FE-01 will initialize build script\" && exit 0",
+    "test": "echo \"FE-01 will initialize test script\" && exit 0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

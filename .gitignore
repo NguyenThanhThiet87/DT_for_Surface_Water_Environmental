@@ -1,0 +1,65 @@
+# Twin Water Root Gitignore
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python & FastAPI Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+env/
+dist/
+build/
+*.egg-info/
+
+# JavaScript & Frontend
+node_modules/
+.next/
+.nuxt/
+coverage/
+.pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs & Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*.sublime-workspace
+*.sublime-project
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Database & Storage
+mongodb_data/
+data/db/
+tmp/
+temp/
+
+# Security
+*key.json
+
+# SST IaC
+.sst/
