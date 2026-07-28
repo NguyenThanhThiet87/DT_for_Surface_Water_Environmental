@@ -27,7 +27,7 @@ export default $config({
       template: {
         containers: [{
           // Tạm thời trỏ về image mới nhất mà chúng ta vừa đẩy lên thành công ở bước trước
-          image: "asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest",
+          image: `asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:${process.env.IMAGE_TAG || 'latest'}`,
           ports: [{
             containerPort: 8080,
           }],
@@ -66,7 +66,7 @@ export default $config({
       template: {
         containers: [{
           // Image này sẽ được CI/CD build và push lên giống như Backend
-          image: "asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:latest",
+          image: `asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:${process.env.IMAGE_TAG || 'latest'}`,
           ports: [{
             containerPort: 8080,
           }],
