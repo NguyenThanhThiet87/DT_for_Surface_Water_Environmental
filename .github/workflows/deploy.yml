@@ -54,13 +54,15 @@ jobs:
       - name: Build and Push Backend Docker Image
         run: |
           cd backend
-          docker build -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest .
+          docker build -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:${{ github.sha }} -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest .
+          docker push asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:${{ github.sha }}
           docker push asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-backend:latest
 
       - name: Build and Push Frontend Docker Image
         run: |
           cd frontend
-          docker build -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:latest .
+          docker build -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:${{ github.sha }} -t asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:latest .
+          docker push asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:${{ github.sha }}
           docker push asia-southeast1-docker.pkg.dev/dtforsurfacewaterenvironmental/cloud-run-source-deploy/digital-twin-frontend:latest
 
       - name: Setup Node.js (for SST)
@@ -76,6 +78,7 @@ jobs:
       - name: Deploy Infrastructure (SST + Pulumi.gcp)
         env:
           # Yêu cầu lưu thông tin AWS trong phần Secrets của GitHub để SST lưu State
+          IMAGE_TAG: ${{ github.sha }}
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: us-east-1
